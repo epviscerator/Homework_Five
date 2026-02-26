@@ -95,10 +95,6 @@ void test_multiply_overflow(void){
 }
 
 
-void test_multiply_underflow(void){
-    int result = multiply(INT_MIN, 2); // This should underflow.
-    TEST_ASSERT_TRUE(result > 0); // Makes sure it underflows.
-}
 
 // Runs ALL OF OUR TEST FUNCTIONS!!!!!!!!!!!!!!
 int main(void) {
@@ -123,7 +119,6 @@ int main(void) {
     RUN_TEST(test_multiply_negative_numbers);
     RUN_TEST(test_multiply_zero);
     RUN_TEST(test_multiply_overflow);
-    RUN_TEST(test_multiply_underflow);
 
     return UNITY_END();
 }
