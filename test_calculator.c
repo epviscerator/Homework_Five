@@ -94,7 +94,21 @@ void test_multiply_overflow(void){
     TEST_ASSERT_TRUE(result < 0); // Makes sure it overflows.
 }
 
+// DIVISION TESTS
 
+void test_divide_positive_numbers(void){
+    TEST_ASSERT_EQUAL(2, divide(6, 3)); // Division of 2 positive numbers is a positive number
+}
+
+void test_divide_positive_and_negative_numbers(void){
+    TEST_ASSERT_EQUAL(-1, divide(5, -5)); // Makes sure dividing a negative and a positive results in a negative
+}
+
+void test_divide_negative_numbers(void){
+    TEST_ASSERT_EQUAL(1, divide(-4, -4)); // 2 negatives makes a positive
+}
+
+// Division can't overflow/underflow (I think), and dividing by 0 has unpredictable results.
 
 // Runs ALL OF OUR TEST FUNCTIONS!!!!!!!!!!!!!!
 int main(void) {
@@ -113,12 +127,16 @@ int main(void) {
     RUN_TEST(test_subtract_zero);
     RUN_TEST(test_subtract_overflow);
     RUN_TEST(test_subtract_underflow);
-    //Multiplication
+    // Multiplication
     RUN_TEST(test_multiply_positive_numbers);
     RUN_TEST(test_multiply_positive_and_negative_numbers);
     RUN_TEST(test_multiply_negative_numbers);
     RUN_TEST(test_multiply_zero);
     RUN_TEST(test_multiply_overflow);
+    // Division
+    RUN_TEST(test_divide_positive_numbers);
+    RUN_TEST(test_divide_positive_and_negative_numbers);
+    RUN_TEST(test_divide_negative_numbers);
 
     return UNITY_END();
 }
