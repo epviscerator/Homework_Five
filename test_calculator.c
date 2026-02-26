@@ -12,6 +12,8 @@ void tearDown(void) {
     // Cleans up resources after every test. You can garbage collect/free up memory and reset global values this way.
 }
 
+// ADD TESTS
+
 void test_add_positive_numbers(void) {
     TEST_ASSERT_EQUAL(5, add(2, 3)); // 2 + 3 BETTER BE 5 
 }
@@ -38,6 +40,38 @@ void test_add_underflow(void) {
     int result = add(INT_MIN, -1); // This probably underflows. Good thing that's intended.
     TEST_ASSERT_TRUE(result > 0); // Checks if underflow happened.
 }
+
+// SUBTRACT TESTS
+
+void test_subtract_positive_numbers(void){
+    TEST_ASSERT_EQUAL(3, subtract(6, 3)); // 6 - 3 BETTER BE 3
+}
+
+void test_subtract_positive_and_negative_numbers(void){
+    TEST_ASSERT_EQUAL(10, subtract(5, -5)); // 5 - -5 BETTER BE 10
+}
+
+void test_subtract_negative_numbers(void){
+    TEST_ASSERT_EQUAL(1, subtract(-3, -4)); // -3 - -4 BETTER BE 1
+}
+
+void test_subtract_zero(void){
+    TEST_ASSERT_EQUAL(0, subtract(0, 0)); // 0 - 0 BETTER BE 0
+}
+
+
+void test_subtract_overflow(void){
+    int result = subtract(INT_MAX, -1); // This should overflow.
+    TEST_ASSERT_TRUE(result < 0); // Makes sure it overflows.
+}
+
+
+void test_subtract_underflow(void){
+    int result = subtract(INT_MIN, 1); // This should underflow.
+    TEST_ASSERT_TRUE(result > 0); // Makes sure it underflows.
+}
+
+
 
 // Runs ALL OF OUR TEST FUNCTIONS!!!!!!!!!!!!!!
 int main(void) {
